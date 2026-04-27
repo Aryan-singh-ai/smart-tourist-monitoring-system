@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { UserPlus, Shield, Sparkles } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
-import { useAuth } from '../contexts/AuthContext';
-import { BlockchainService } from '../services/BlockchainService';
-import { AIService } from '../services/AIService'; // Gemini AI service
-import { Tourist } from '../services/Tourist';
+import { useLanguage } from './LanguageContext';
+import { useAuth } from './AuthContext';
+import { BlockchainService } from './BlockchainService';
+import { AIService } from './AIService';
+import { Tourist } from './Tourist';
 
 export default function TouristRegistration() {
   const { t } = useLanguage();

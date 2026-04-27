@@ -1,6 +1,6 @@
  
 import { MapPin, Navigation, Shield, Users } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { useLanguage } from './LanguageContext';
 import { MapContainer, TileLayer, Marker, Circle, Polyline, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';

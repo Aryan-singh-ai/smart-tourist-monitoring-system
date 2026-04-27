@@ -3,8 +3,8 @@ import { MapContainer, TileLayer, Marker, Popup, Circle, useMap } from 'react-le
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { MapPin, Users, AlertTriangle } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
-import { Tourist } from '../services/Tourist';
+import { useLanguage } from './LanguageContext';
+import { Tourist } from './Tourist';
 import './pulse.css';
 
 // ---------------- Custom Icons ----------------

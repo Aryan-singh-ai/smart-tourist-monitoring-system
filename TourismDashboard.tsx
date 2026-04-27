@@ -1,8 +1,8 @@
  
 import { useState, useEffect } from 'react';
 import { BarChart3, Users, MapPin, TrendingUp, Calendar, Globe } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
-import { TouristService } from '../services/TouristService';
+import { useLanguage } from './LanguageContext';
+import { TouristService } from './TouristService';
 
 export function TourismDashboard() {
   const { t } = useLanguage();

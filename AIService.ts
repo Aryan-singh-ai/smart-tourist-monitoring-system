@@ -1,17 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-// src/services/AIService.ts
-import { GoogleGenerativeAI, GenerativeModel } from "@google/generative-ai";
+// AIService.ts
+// Using OpenRouter API instead of Google Generative AI
 
-// Load Gemini API key from .env
-const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY; 
-// For CRA: process.env.REACT_APP_GEMINI_API_KEY
+// Load OpenRouter API key from .env
+const OPENROUTER_API_KEY = import.meta.env.VITE_OPENROUTER_API_KEY || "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";
 
-if (!GEMINI_API_KEY) {
-  console.error("⚠️ Gemini API key is missing. Add it to your .env file.");
+if (!OPENROUTER_API_KEY) {
+  console.error("⚠️ OpenRouter API key is missing. Add it to your .env file.");
 }
 
-// Initialize the AI client
-const genAI = new GoogleGenerativeAI(GEMINI_API_KEY || "");
+const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
 
 export interface ItineraryFormData {
   nationality: string;
@@ -25,19 +23,44 @@ export class AIService {
    * Retry wrapper with exponential backoff + jitter
    */
   private static async retryGenerate(
-    model: GenerativeModel,
     prompt: string,
     retries = 5,
     baseDelayMs = 2000 // start with 2s
   ): Promise<string> {
     for (let attempt = 1; attempt <= retries; attempt++) {
       try {
-        const result = await model.generateContent(prompt);
-        return result.response.text();
-      } catch (error: any) {
-        const status = error?.status || error?.response?.status;
+        const response = await fetch(`${OPENROUTER_BASE_URL}/chat/completions`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
+            'Content-Type': 'application/json',
+            'HTTP-Referer': window.location.origin,
+            'X-Title': 'Smart Tourist Safety System'
+          },
+          body: JSON.stringify({
+            model: "anthropic/claude-3-haiku:beta",
+            messages: [
+              {
+                role: "user",
+                content: prompt
+              }
+            ],
+            temperature: 0.7,
+            max_tokens: 1000
+          })
+        });
 
-        if (status === 429 && attempt < retries) {
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(`OpenRouter API error: ${response.status} - ${errorData.error?.message || 'Unknown error'}`);
+        }
+
+        const data = await response.json();
+        return data.choices[0]?.message?.content || "No response generated";
+      } catch (error: any) {
+        const isRateLimit = error.message.includes('429') || error.message.includes('rate limit');
+
+        if (isRateLimit && attempt < retries) {
           // Exponential backoff with jitter
           const backoff = baseDelayMs * Math.pow(2, attempt - 1);
           const jitter = Math.floor(Math.random() * 1000); // up to +1s
@@ -63,8 +86,6 @@ export class AIService {
    */
   static async generateItinerary(formData: ItineraryFormData): Promise<string> {
     try {
-      const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
-
       const prompt = `
       You are a smart tourist assistant. Create a safe, enjoyable travel itinerary.
       Details:
@@ -72,7 +93,7 @@ export class AIService {
       - Duration: ${formData.visitDuration}
       - Stay location: ${formData.accommodationAddress}
       - Interests: ${formData.interests || "sightseeing, culture, food, adventure"}
-      
+
       Rules:
       - Prioritize safety, accessibility, and popular tourist spots.
       - Suggest places with cultural and eco-friendly value.
@@ -80,7 +101,7 @@ export class AIService {
       - Return in a clear day-wise bullet point format.
       `;
 
-      return await this.retryGenerate(model, prompt);
+      return await this.retryGenerate(prompt);
     } catch (error) {
       console.error("AI itinerary generation failed:", error);
       return "⚠️ Could not generate itinerary. Please try again later.";

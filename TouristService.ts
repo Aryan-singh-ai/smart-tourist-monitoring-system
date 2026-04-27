@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Tourist, createDefaultTourist, generateTouristId } from '../services/Tourist';
+import { Tourist, createDefaultTourist, generateTouristId } from './Tourist';
 
 export class TouristService {
   private static tourists: Tourist[] = [

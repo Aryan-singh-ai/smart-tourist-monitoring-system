@@ -1,5 +1,5 @@
 import { AlertTriangle, MapPin, Clock } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { useLanguage } from './LanguageContext';
 
 export function GeoFenceAlerts() {
   const { t } = useLanguage();

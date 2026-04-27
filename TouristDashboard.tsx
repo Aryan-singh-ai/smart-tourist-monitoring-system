@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { MapPin, AlertTriangle, Activity, Users } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
-import { useAuth } from '../contexts/AuthContext';
-import { useLocation } from '../contexts/LocationContext';
+import { useLanguage } from './LanguageContext';
+import { useAuth } from './AuthContext';
+import { useLocation } from './LocationContext';
 import { PanicButton } from './PanicButton';
 import { SafetyScoreCard } from './SafetyScoreCard';
 import { MapContainer, TileLayer, Marker, Circle, Polyline, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { LocationAccessPrompt } from '../components/LocationAccessPromt.tsx'; // ✅ import prompt separately
+import { LocationAccessPrompt } from './LocationAccessPromt.tsx'; // ✅ import prompt separately
 
 export function TouristDashboard() {
   const { t } = useLanguage();

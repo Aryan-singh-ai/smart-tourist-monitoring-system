@@ -1,9 +1,9 @@
 import { useState, useRef } from 'react';
 import { AlertTriangle, Phone } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
-import { useAuth } from '../contexts/AuthContext';
-import { useLocation } from '../contexts/LocationContext';
-import { EmergencyService } from '../services/EmergencyService';
+import { useLanguage } from './LanguageContext';
+import { useAuth } from './AuthContext';
+import { useLocation } from './LocationContext';
+import { EmergencyService } from './EmergencyService';
 
 export function PanicButton() {
   const { t } = useLanguage();

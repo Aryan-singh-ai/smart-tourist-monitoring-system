@@ -1,4 +1,4 @@
-import { useLocation } from '../contexts/LocationContext';
+import { useLocation } from './LocationContext';
 
 export function LocationAccessPrompt() {
   const { requestPermission, currentLocation } = useLocation();

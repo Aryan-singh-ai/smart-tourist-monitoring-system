@@ -1,6 +1,6 @@
-// src/components/Homepage.tsx
+// s./Homepage.tsx
 import { Shield, MapPin, AlertTriangle, Users } from "lucide-react";
-import { useLanguage } from "../contexts/LanguageContext";
+import { useLanguage } from "./LanguageContext";
 import { useNavigate } from "react-router-dom";
 
 export function Homepage() {

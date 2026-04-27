@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
-import { Header } from './src/components/Header';
-import TouristRegistration from './src/components/TouristRegistration';
-import { TouristDashboard } from './src/components/TouristDashboard';
-import { PoliceDashboard } from './src/components/PoliceDashboard';
-import { TourismDashboard } from './src/components/TourismDashboard';
-import { EmergencyAlert } from './src/components/EmergencyAlert';
-import { LocationProvider } from './src/contexts/LocationContext';
-import { LanguageProvider } from './src/contexts/LanguageContext';
-import { AuthProvider, useAuth } from './src/contexts/AuthContext';
+import { Header } from './Header';
+import TouristRegistration from './TouristRegistration';
+import { TouristDashboard } from './TouristDashboard';
+import { PoliceDashboard } from './PoliceDashboard';
+import { TourismDashboard } from './TourismDashboard';
+import { EmergencyAlert } from './EmergencyAlert';
+import { LocationProvider } from './LocationContext';
+import { LanguageProvider } from './LanguageContext';
+import { AuthProvider, useAuth } from './AuthContext';
 
 function AppContent() {
   const { currentUser, userType } = useAuth();

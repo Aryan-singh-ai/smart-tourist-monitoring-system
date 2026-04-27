@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Users, MapPin, AlertTriangle, Clock, TrendingUp } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
-import { TouristService } from '../services/TouristService';
+import { useLanguage } from './LanguageContext';
+import { TouristService } from './TouristService';
 import { TouristsList } from './TouristsList';
 import { AlertsMap } from './AlertsMap';
-import { Tourist } from '../services/Tourist'; // ✅ Shared Tourist type
+import { Tourist } from './Tourist'; // ✅ Shared Tourist type
 
 interface DashboardStats {
   totalTourists: number;

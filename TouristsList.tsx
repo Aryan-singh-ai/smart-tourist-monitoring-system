@@ -1,7 +1,7 @@
 /* eslint-disable no-empty-pattern */
 import { useState } from 'react';
 import { Search, MapPin, Phone, User, Clock } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { useLanguage } from './LanguageContext';
 
 interface TouristsListProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -1,6 +1,6 @@
 import { Shield, Map, Users, AlertTriangle, Globe } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
-import { useAuth } from '../contexts/AuthContext';
+import { useLanguage } from './LanguageContext';
+import { useAuth } from './AuthContext';
 
 interface HeaderProps {
   activeView: string;
